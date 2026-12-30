@@ -1,0 +1,45 @@
+*** Using Compiler 'V6.24', folder: 'D:\keil\k\ARM\ARMCLANG\Bin'
+Build target 'SPI'
+../Core/Src/main.c(97): error: call to undeclared function 'BSP_Usart_init'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+   97 | BSP_Usart_init(&huart1);
+      | ^
+../Core/Src/main.c(256): error: expected ';' after expression
+  256 |   HAL_GPIO_WritePin(GPIOE,GPIO_PIN_6,GPIO_PIN_RESET)
+      |                                                     ^
+      |                                                     ;
+../Core/Src/main.c(260): error: expected ';' after expression
+  260 |   HAL_GPIO_WritePin(GPIOE,GPIO_PIN_6,GPIO_PIN_SET)
+      |                                                   ^
+      |                                                   ;
+../Core/Src/main.c(264): warning: excess elements in array initializer [-Wexcess-initializers]
+  264 | uint8_t tx[4]={cmd,0x00,0x00,0x00,0x00};
+      |                                   ^~~~
+../Core/Src/main.c(265): warning: excess elements in array initializer [-Wexcess-initializers]
+  265 | uint8_t rx[4]={0x00,0x00,0x00,0x00,0x00};
+      |                                    ^~~~
+../Core/Src/main.c(267): error: use of undeclared identifier 'HAL_Ok'; did you mean 'HAL_OK'?
+  267 | HAL_StatusTypeDef state=HAL_Ok;
+      |                         ^~~~~~
+      |                         HAL_OK
+../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_def.h(40): note: 'HAL_OK' declared here
+   40 |   HAL_OK       = 0x00U,
+      |   ^
+../Core/Src/main.c(270): error: use of undeclared identifier 'HAL_MAX_DEELAY'
+  270 | state=HAL_SPI_TransmitReceive(&hspi1,tx,rx,num,HAL_MAX_DEELAY);
+      |                                                ^
+../Core/Src/main.c(273): error: call to undeclared library function 'printf' with type 'int (const char *, ...)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  273 |   printf("error");
+      |   ^
+../Core/Src/main.c(273): note: include the header <stdio.h> or explicitly provide a declaration for 'printf'
+../Core/Src/main.c(277): error: call to undeclared function 'SP_Disable_SPIFLASH'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  277 | SP_Disable_SPIFLASH();
+      | ^
+../Core/Src/main.c(277): note: did you mean 'BSP_Disable_SPIFLASH'?
+../Core/Src/main.c(258): note: 'BSP_Disable_SPIFLASH' declared here
+  258 | void BSP_Disable_SPIFLASH(void)
+      |      ^
+2 warnings and 7 errors generated.
+compiling main.c...
+"SPI\SPI.axf" - 7 Error(s), 2 Warning(s).
+Target not created.
+Build Time Elapsed:  00:00:00
